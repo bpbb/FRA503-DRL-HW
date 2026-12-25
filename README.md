@@ -18,8 +18,11 @@ These computers are shared by many students.
 **Before you use a computer**
 
 1. **Book it first** at <https://kmutt-comlab.onrender.com/login>. You need to sign up the first time.
-2. **Read the [Privacy & Security](https://kmutt-comlab.onrender.com/policy) page before your first booking** ("Policy" in the site menu). It has the full rules for using the lab computers, and you must follow them.
-3. One booking can be at most **6 hours**. Book only the time your work needs, so that others can use the computer too.
+2. **Read the policy page** before your first booking. It has the full rules for using the lab computers, and you must follow them. **There is a penalty if you do not.**
+3. When you book, tick the **DRL subject** as the objective of use.
+4. The maximum booking time depends on the current homework. The TA sets the limit and will change it for later homework.
+5. You can book more than one slot. Book only the time your work needs, so that others can use the computer too.
+6. **You are responsible for everything that happens during your booking**, including anything done by an AI agent you use.
 
 **While you use it**
 
@@ -34,22 +37,29 @@ These computers are shared by many students.
 
 **Before your booking ends**
 
-1. Stop all your programs, including training, and close the simulator windows.
-2. Copy your work somewhere else. Do not leave your only copy on a FIBO computer.
+1. **Everything still running will be shut down when your booking ends.** Before then, save your work and close everything yourself:
+   - Simulator windows and other programs
+   - Anything running in a terminal, such as training or TensorBoard
+   - Background tasks, including ones started by an AI agent
+2. Copy your work somewhere else. Do not leave your only copy on a FIBO computer. **If your files are lost, no one else is responsible for them.**
 3. Sign out of your accounts, such as GitHub and Google. Do not shut the computer down.
 
 **If you have any problem**, contact the TA. Do not try to fix it by reinstalling.
 
+**If you need to move files from one FIBO computer to another**, contact the TA.
+
 ## Homework
 
-Each homework is on its own branch, which appears when the homework is released.
+Each homework is on its own branch. Read all the details of your current homework and make sure you understand them before you start.
+
+You can look ahead at later homework, but you do not need to do it before it is assigned. It may still change until then.
 
 | Homework | Topic | Branch |
 |---|---|---|
 | **Homework 0** | First trial with Cartpole | [`hw0`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw0/HW0.md) |
-| **Homework 1** | Multi-armed bandit | `hw1` |
-| **Homework 2** | Cart-Pole with table-based RL | `hw2` |
-| **Homework 3** | Cart-Pole with function approximation | `hw3` |
+| **Homework 1** | Multi-armed bandit | [`hw1`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw1/HW1.md) |
+| **Homework 2** | Cart-Pole with table-based RL | [`hw2`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw2/HW2.md) |
+| **Homework 3** | Cart-Pole with function approximation | [`hw3`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw3/HW3.md) |
 
 To download a homework, run this from your own folder ([Step 1](#step-1-open-isaac-lab)) with its branch name. For example, for Homework 0:
 
@@ -114,7 +124,8 @@ Press `Ctrl+C` in the terminal to stop it.
 |---|---|
 | `No module named ...` (such as `'lazy_loader'` or `'isaacsim'`) | The Isaac environment is not on in this terminal. Run `source ~/isaac-sim-env/bin/activate`. |
 | `isaaclab.sh: No such file or directory` | Type the full path: `~/IsaacLab/isaaclab.sh`. |
-| You cannot find your results | Look in `logs` inside the folder you ran the command from. |
+| `the following arguments are required: --rl_library` | You are inside the `scripts` folder. Go back to the main homework folder, and run the command exactly as written, such as `-p scripts/train.py`. |
+| You cannot find your results | Look inside your homework folder: `logs` (Homework 0), `q_value` (Homework 2), or `model` (Homework 3). |
 | No window opens | Add `--viz kit` to the command. |
 | `CUDA out of memory` | Close your other simulator windows, or use a smaller `--num_envs`. On a FIBO computer, someone else may be using the GPU. |
 
