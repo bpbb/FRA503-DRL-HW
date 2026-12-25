@@ -1,0 +1,175 @@
+# FRA503 DRL - Homework
+
+## Rules: read first
+
+### General rules
+
+1. Do not edit, move, or delete anything inside `~/IsaacLab`. No homework requires it.
+2. Run all commands from your own folder, not from `~/IsaacLab`. Your results are saved in the folder you run from. [Step 1](#step-1-open-isaac-lab) shows how.
+3. Use the same Isaac versions as the course, listed [here](#install-on-your-own-computer). Commands from other versions may not work.
+4. Stop your programs when you finish. Press `Ctrl+C` in the terminal.
+
+### Rules for FIBO computers
+
+These computers are shared by many students.
+
+**Before you use a computer**
+
+1. **Book it first** at <https://kmutt-comlab.onrender.com/login>. You need to sign up the first time.
+2. **Read the [Privacy & Security](https://kmutt-comlab.onrender.com/policy) page before your first booking** ("Policy" in the site menu). It has the full rules for using the lab computers, and you must follow them.
+3. One booking can be at most **6 hours**. Book only the time your work needs, so that others can use the computer too.
+
+**While you use it**
+
+1. **Do not install anything for Isaac.** Isaac Sim and Isaac Lab are already installed and ready to use. Do not install, update, or reinstall Isaac Sim, Isaac Lab, Python packages, or GPU drivers.
+2. Keep all your work in one folder named with your student ID. Do not open, change, or delete other students' folders, or stop their programs.
+3. Before you run anything, check what the computer has free, and do not run more than it can handle:
+   - GPU memory: `nvidia-smi`
+   - Storage: `df -h ~`
+   - RAM: `free -h`
+
+   If there is not enough free, use a smaller `--num_envs` or delete your own old results.
+
+**Before your booking ends**
+
+1. Stop all your programs, including training, and close the simulator windows.
+2. Copy your work somewhere else. Do not leave your only copy on a FIBO computer.
+3. Sign out of your accounts, such as GitHub and Google. Do not shut the computer down.
+
+**If you have any problem**, contact the TA. Do not try to fix it by reinstalling.
+
+## Homework
+
+Each homework is on its own branch, which appears when the homework is released.
+
+| Homework | Topic | Branch |
+|---|---|---|
+| **Homework 0** | First trial with Cartpole | [`hw0`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw0/HW0.md) |
+| **Homework 1** | Multi-armed bandit | `hw1` |
+| **Homework 2** | Cart-Pole with table-based RL | `hw2` |
+| **Homework 3** | Cart-Pole with function approximation | `hw3` |
+
+To download a homework, run this from your own folder ([Step 1](#step-1-open-isaac-lab)) with its branch name. For example, for Homework 0:
+
+```bash
+git clone -b hw0 https://github.com/bpbb/FRA503-DRL-HW.git <your folder name>
+```
+
+---
+
+# Setup
+
+- **FIBO computer:** [book a computer](https://kmutt-comlab.onrender.com/login), then go straight to [Step 1](#step-1-open-isaac-lab).
+- **Your own computer:** [install Isaac first](#install-on-your-own-computer), then come back to Step 1.
+
+## Step 1: Open Isaac Lab
+
+**First time only:** create your own folder. Replace `<student_id>` with your student ID.
+
+```bash
+mkdir -p ~/FRA503/<student_id>
+```
+
+**Every time you open a new terminal:** turn on the Isaac environment and go to your folder.
+
+```bash
+source ~/isaac-sim-env/bin/activate
+cd ~/FRA503/<student_id>
+```
+
+Your prompt should now start with `(isaac-sim-env)`. Run every command from this folder.
+
+
+## Step 2: Check that it works
+
+**Note:** Every Isaac command must start with `~/IsaacLab/isaaclab.sh`, because you are running it from outside the `~/IsaacLab` folder. To run a Python script, add `-p` and the full path of the script:
+
+```bash
+~/IsaacLab/isaaclab.sh -p <path to the script>
+```
+
+```bash
+~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/environments/list_envs.py --keyword Isaac-Cartpole-v0
+```
+
+You should see a table with one task, `Isaac-Cartpole-v0`.
+
+Now open the simulator window:
+
+```bash
+~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/tutorials/00_sim/create_empty.py --viz kit
+```
+
+You should see a window with an empty scene. The first launch can take several minutes.
+
+Press `Ctrl+C` in the terminal to stop it.
+
+---
+
+## Common problems
+
+| Problem | Fix |
+|---|---|
+| `No module named ...` (such as `'lazy_loader'` or `'isaacsim'`) | The Isaac environment is not on in this terminal. Run `source ~/isaac-sim-env/bin/activate`. |
+| `isaaclab.sh: No such file or directory` | Type the full path: `~/IsaacLab/isaaclab.sh`. |
+| You cannot find your results | Look in `logs` inside the folder you ran the command from. |
+| No window opens | Add `--viz kit` to the command. |
+| `CUDA out of memory` | Close your other simulator windows, or use a smaller `--num_envs`. On a FIBO computer, someone else may be using the GPU. |
+
+---
+
+## Install on your own computer
+
+**Skip this section on FIBO computers.**
+
+**You need:** Ubuntu 22.04 or 24.04, an NVIDIA GPU with 16 GB of VRAM or more, 32 GB of RAM, and NVIDIA driver 580.95.05 or newer. If your computer does not meet this, use one at FIBO.
+
+**Use exactly these versions**, which match the FIBO computers:
+
+| Software | Version |
+|---|---|
+| Isaac Lab | `v3.0.0-beta2.patch1` |
+| Isaac Sim | `6.0.1` |
+| Python | `3.12` |
+
+**1. Install the basic tools and [uv](https://docs.astral.sh/uv/getting-started/installation/)**
+
+```bash
+sudo apt install git curl cmake build-essential
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Close the terminal and open a new one.
+
+**2. Create the Python environment**
+
+```bash
+uv venv --python 3.12 --seed ~/isaac-sim-env
+source ~/isaac-sim-env/bin/activate
+uv pip install --upgrade pip
+```
+
+**3. Install Isaac Sim and PyTorch** (a large download)
+
+```bash
+uv pip install "isaacsim[all,extscache]==6.0.1.0" --extra-index-url https://pypi.nvidia.com --index-strategy unsafe-best-match --prerelease=allow
+uv pip install -U torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+```
+
+**4. Install Isaac Lab**
+
+```bash
+git clone --branch v3.0.0-beta2.patch1 https://github.com/isaac-sim/IsaacLab.git ~/IsaacLab
+cd ~/IsaacLab
+./isaaclab.sh --install
+```
+
+**5. Start it once and accept the license**
+
+```bash
+isaacsim
+```
+
+Type `Yes` when asked. The first start can take more than 10 minutes. Close the window when it has loaded, then go to **[Step 1](#step-1-open-isaac-lab)**.
+
+Stuck? See the [official guide for this version](https://github.com/isaac-sim/IsaacLab/blob/v3.0.0-beta2.patch1/docs/source/setup/installation/pip_installation.rst).
