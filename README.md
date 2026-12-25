@@ -4,7 +4,9 @@
 
 ### General rules
 
-1. Do not edit, move, or delete anything inside `~/IsaacLab`. No homework requires it.
+1. Do not edit, move, rename, or delete these two folders or anything inside them. You may open files there to read them.
+   - `~/IsaacLab`: Isaac Lab
+   - `~/isaac-sim-env`: Isaac Sim and its Python packages
 2. Run all commands from your own folder, not from `~/IsaacLab`. Your results are saved in the folder you run from. [Step 1](#step-1-open-isaac-lab) shows how.
 3. Use the same Isaac versions as the course, listed [here](#install-on-your-own-computer). Commands from other versions may not work.
 4. Stop your programs when you finish. Press `Ctrl+C` in the terminal.
@@ -22,7 +24,7 @@ These computers are shared by many students.
 **While you use it**
 
 1. **Do not install anything for Isaac.** Isaac Sim and Isaac Lab are already installed and ready to use. Do not install, update, or reinstall Isaac Sim, Isaac Lab, Python packages, or GPU drivers.
-2. Keep all your work in one folder named with your student ID. Do not open, change, or delete other students' folders, or stop their programs.
+2. Keep all your work in one folder named with your student ID. Do not change or delete anything outside your folder, including hidden folders.
 3. Before you run anything, check what the computer has free, and do not run more than it can handle:
    - GPU memory: `nvidia-smi`
    - Storage: `df -h ~`
@@ -173,3 +175,28 @@ isaacsim
 Type `Yes` when asked. The first start can take more than 10 minutes. Close the window when it has loaded, then go to **[Step 1](#step-1-open-isaac-lab)**.
 
 Stuck? See the [official guide for this version](https://github.com/isaac-sim/IsaacLab/blob/v3.0.0-beta2.patch1/docs/source/setup/installation/pip_installation.rst).
+
+---
+
+# Learning resources
+
+
+**Isaac Lab** (the RL framework used in the homework)
+
+- [Isaac Lab tutorials](https://github.com/isaac-sim/IsaacLab/tree/v3.0.0-beta2.patch1/docs/source/tutorials): step-by-step guides for the version we use. The code is in `~/IsaacLab/scripts/tutorials`.
+- [Getting Started with Isaac Lab](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-lab/latest/index.html): free NVIDIA course.
+- [List of environments](https://github.com/isaac-sim/IsaacLab/blob/v3.0.0-beta2.patch1/docs/source/overview/environments.rst): all the robots and tasks you can try.
+- [Isaac Lab on GitHub](https://github.com/isaac-sim/IsaacLab): source code. Search its [Discussions](https://github.com/isaac-sim/IsaacLab/discussions) when you are stuck.
+
+**Isaac Sim** (the simulator that Isaac Lab runs on)
+
+- [Getting Started with Isaac Sim](https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/index.html): free NVIDIA course.
+- [Isaac Sim 6.0.1 documentation](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/index.html)
+- [Isaac Sim on GitHub](https://github.com/isaac-sim/IsaacSim) and the [NVIDIA forum](https://forums.developer.nvidia.com/c/omniverse/simulation/69)
+
+**Tools**
+
+- [PyTorch basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)
+- [Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/): the RL library used in Homework 0.
+
+Online guides may be written for a different Isaac version, so their commands may not match ours.
