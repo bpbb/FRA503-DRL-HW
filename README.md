@@ -4,12 +4,13 @@
 
 ### General rules
 
-1. Do not edit, move, rename, or delete these two folders or anything inside them. You may open files there to read them.
-   - `~/IsaacLab`: Isaac Lab
-   - `~/isaac-sim-env`: Isaac Sim and its Python packages
-2. Run all commands from your own folder, not from `~/IsaacLab`. Your results are saved in the folder you run from. [Step 1](#step-1-open-isaac-lab) shows how.
-3. Use the same Isaac versions as the course, listed [here](#install-on-your-own-computer). Commands from other versions may not work.
-4. Stop your programs when you finish. Press `Ctrl+C` in the terminal.
+1. **Use the [student sheet](https://docs.google.com/spreadsheets/d/13QNkNm-it9tle1NgsZXTyva6xDxBn3TxePYz7u2pdts/edit?usp=sharing)** to sign up your pair and book your presentation slots.
+2. **Work in pairs.** Write your names in the `Pairs` tab of the student sheet **before 15 January 2027**. If you have any problem with pairing, contact the TA.
+3. **Use the same Isaac versions as the course**, listed [here](#install-on-your-own-computer). Commands from other versions may not work.
+4. **Plagiarism is not allowed.** You can discuss ideas with other pairs, but do not copy their code, results, slides, or report.
+5. **You can use AI tools, but clearly say which parts came from AI.** You must understand and be able to explain everything you submit or present.
+6. **Submit on time.** Late work loses 10% of its score for each day, and part of a day counts as a full day. After 3 days, the score is 0.
+7. **Book a presentation slot.** After submitting the assignment in Google Classroom, every pair must book a slot for each of Homework 1, 2, and 3, in the `Presentation slots` tab of the student sheet.
 
 ### Rules for FIBO computers
 
@@ -27,8 +28,12 @@ These computers are shared by many students.
 **While you use it**
 
 1. **Do not install anything for Isaac.** Isaac Sim and Isaac Lab are already installed and ready to use. Do not install, update, or reinstall Isaac Sim, Isaac Lab, Python packages, or GPU drivers.
-2. Keep all your work in one folder named with your student ID. Do not change or delete anything outside your folder, including hidden folders.
-3. Before you run anything, check what the computer has free, and do not run more than it can handle:
+2. Do not edit, move, rename, or delete these two folders or anything inside them. You may open files there to read them.
+   - `~/IsaacLab`: Isaac Lab
+   - `~/isaac-sim-env`: Isaac Sim and its Python packages
+3. Run all commands from your own folder, not from `~/IsaacLab`. Your results are saved in the folder you run from. [Step 1](#step-1-open-isaac-lab) shows how.
+4. Keep all your work in one folder named with both student IDs. There is no fixed format, just make it clear that the folder is yours. Do not change or delete anything outside your folder, including hidden folders.
+5. Before you run anything, check what the computer has free, and do not run more than it can handle:
    - GPU memory: `nvidia-smi`
    - Storage: `df -h ~`
    - RAM: `free -h`
@@ -44,7 +49,7 @@ These computers are shared by many students.
 2. Copy your work somewhere else. Do not leave your only copy on a FIBO computer. **If your files are lost, no one else is responsible for them.**
 3. Sign out of your accounts, such as GitHub and Google. Do not shut the computer down.
 
-**If you have any problem**, contact the TA. Do not try to fix it by reinstalling.
+**If you have any problem with a FIBO computer or with Isaac**, contact the TA. Do not try to fix it by reinstalling.
 
 **If you need to move files from one FIBO computer to another**, contact the TA.
 
@@ -56,10 +61,10 @@ You can look ahead at later homework, but you do not need to do it before it is 
 
 | Homework | Topic | Branch |
 |---|---|---|
-| **Homework 0** | First trial with Cartpole | [`hw0`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw0/HW0.md) |
-| **Homework 1** | Multi-armed bandit | [`hw1`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw1/HW1.md) |
-| **Homework 2** | Cart-Pole with table-based RL | [`hw2`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw2/HW2.md) |
-| **Homework 3** | Cart-Pole with function approximation | [`hw3`](https://github.com/bpbb/FRA503-DRL-HW/blob/hw3/HW3.md) |
+| **Homework 0** | First trial with Cartpole | [`hw0`](https://github.com/bpbb/FRA503-DRL-HW/tree/hw0) |
+| **Homework 1** | Multi-armed bandit | [`hw1`](https://github.com/bpbb/FRA503-DRL-HW/tree/hw1) |
+| **Homework 2** | Cart-Pole with table-based RL | [`hw2`](https://github.com/bpbb/FRA503-DRL-HW/tree/hw2) |
+| **Homework 3** | Cart-Pole with function approximation | [`hw3`](https://github.com/bpbb/FRA503-DRL-HW/tree/hw3) |
 
 To download a homework, run this from your own folder ([Step 1](#step-1-open-isaac-lab)) with its branch name. For example, for Homework 0:
 
@@ -76,29 +81,39 @@ git clone -b hw0 https://github.com/bpbb/FRA503-DRL-HW.git <your folder name>
 
 ## Step 1: Open Isaac Lab
 
-**First time only:** create your own folder. Replace `<student_id>` with your student ID.
+**First time only:** create one folder for your pair. Replace `<student_ids>` with both student IDs, such as `6701_6702`. There is no fixed format, just make it clear that it is your work. Do not use spaces in the name.
 
 ```bash
-mkdir -p ~/FRA503/<student_id>
+mkdir -p ~/FRA503/<student_ids>
 ```
 
 **Every time you open a new terminal:** turn on the Isaac environment and go to your folder.
 
 ```bash
 source ~/isaac-sim-env/bin/activate
-cd ~/FRA503/<student_id>
+cd ~/FRA503/<student_ids>
 ```
 
-Your prompt should now start with `(isaac-sim-env)`. Run every command from this folder.
+Your prompt should now start with `(isaac-sim-env)`. Run Step 2 from this folder. When you work on a homework, go into its folder first.
 
 
 ## Step 2: Check that it works
 
-**Note:** Every Isaac command must start with `~/IsaacLab/isaaclab.sh`, because you are running it from outside the `~/IsaacLab` folder. To run a Python script, add `-p` and the full path of the script:
+**Note:** Every homework comes with its own scripts. They are in your homework folder, not in `~/IsaacLab`, so go into your homework folder before you run them.
+
+Because you are outside the `~/IsaacLab` folder, every Isaac command must start with `~/IsaacLab/isaaclab.sh`. To run a Python script, add `-p` and the path of the script:
 
 ```bash
-~/IsaacLab/isaaclab.sh -p <path to the script>
+# A homework script, from inside your homework folder
+~/IsaacLab/isaaclab.sh -p scripts/<script name>.py
+
+# A script that comes with Isaac Lab, from any folder
+~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/<path to the script>.py
 ```
+
+Homework 1 does not use Isaac, so its scripts run with normal Python.
+
+Now check that Isaac Lab works:
 
 ```bash
 ~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/environments/list_envs.py --keyword Isaac-Cartpole-v0
@@ -106,7 +121,7 @@ Your prompt should now start with `(isaac-sim-env)`. Run every command from this
 
 You should see a table with one task, `Isaac-Cartpole-v0`.
 
-Now open the simulator window:
+Then open the simulator window:
 
 ```bash
 ~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/tutorials/00_sim/create_empty.py --viz kit
